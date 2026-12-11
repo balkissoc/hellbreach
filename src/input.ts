@@ -9,7 +9,7 @@ export class FireTrigger {
 }
 export class Input {
  keys=new Set<string>();pressed=new Set<string>();trigger=new FireTrigger();dx=0;dy=0;
- constructor(public canvas:HTMLCanvasElement){
+ constructor(canvas:HTMLCanvasElement){
  const locked=()=>document.pointerLockElement===canvas;
  window.addEventListener('keydown',e=>{if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ControlLeft','ControlRight','Tab','KeyF'].includes(e.code)&&locked())e.preventDefault();if(!e.repeat)this.pressed.add(e.code);this.keys.add(e.code);if(e.code==='KeyF'&&locked())this.trigger.press('keyboard')});
  window.addEventListener('keyup',e=>{this.keys.delete(e.code);if(e.code==='KeyF')this.trigger.release('keyboard')});
