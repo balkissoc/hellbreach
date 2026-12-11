@@ -1,4 +1,4 @@
-# HELLBREACH v0.2 — The Outbreak
+# HELLBREACH v0.3 — The Outbreak
 
 Original desktop-first, single-player 3D browser FPS using Babylon.js, TypeScript and Vite. Procedurally generated geometry, textures and sound effects; no Doom assets or third-party art.
 
@@ -10,7 +10,7 @@ Find the red keycard in the northern eastern chamber. Return to the southern mid
 | --- | --- |
 | WASD | Move / strafe |
 | Mouse | Aim (pointer lock) |
-| Left mouse | Fire / hold for repeated fire |
+| Left mouse or F | Fire / hold for repeated fire |
 | Space | Jump |
 | Shift | Sprint |
 | Ctrl or C | Crouch |
@@ -46,7 +46,7 @@ git push -u origin main
 ```
 
 3. In the repository, open **Settings → Pages → Build and deployment → Source → GitHub Actions**.
-4. In **Actions**, select **Build, test and deploy HELLBREACH**, then run the workflow (or rerun the initial failed deployment after enabling Pages). The workflow installs dependencies, runs nine core tests, type-checks and bundles the project, and deploys `dist/` when the build passes.
+4. In **Actions**, select **Build, test and deploy HELLBREACH**, then run the workflow (or rerun the initial failed deployment after enabling Pages). The workflow installs dependencies, runs core and firing regression tests, type-checks and bundles the project, and deploys `dist/` when the build passes.
 5. Open the website URL shown by the successful deployment. For a standard project site, the expected URL is `https://USERNAME.github.io/hellbreach/`.
 
 The dependency lockfile was not generated because the authoring environment had no npm network access. After the first successful install, commit `package-lock.json` and change the workflow installation step to `npm ci` for repeatable builds. Direct dependency versions are pinned in package.json.
@@ -60,6 +60,10 @@ The dependency lockfile was not generated because the authoring environment had 
 - `src/input.ts`: keyboard, mouse and pointer-lock input.
 - `src/audio.ts`: synthesised original sounds.
 - `tests/game.test.ts`: data and simulation unit tests.
+
+## v0.3 combat and presentation update
+
+Queued mouse/keyboard trigger preserves quick taps, supports hold-to-fire, and clears on pause or lost focus. Added shot tracers, hit confirmation, recoil, enemy limb animation and improved wall panels. Browser gameplay still requires manual verification.
 
 ## Scope and validation
 

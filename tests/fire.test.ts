@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {FireTrigger} from '../src/input.ts';
+test('A click that begins and ends between frames still fires once',()=>{const f=new FireTrigger();f.press('mouse');f.release('mouse');assert.equal(f.poll(true),true);assert.equal(f.poll(true),false)});
+test('Queued shot survives cooldown until ready',()=>{const f=new FireTrigger();f.press('mouse');f.release('mouse');assert.equal(f.poll(false),false);assert.equal(f.poll(true),true);assert.equal(f.poll(true),false)});
+test('Holding trigger repeats only on ready ticks',()=>{const f=new FireTrigger();f.press('mouse');assert.equal(f.poll(true),true);assert.equal(f.poll(false),false);assert.equal(f.poll(true),true);f.release('mouse');assert.equal(f.poll(true),false)});
+test('Pointer and mouse down duplicate events are deduplicated',()=>{const f=new FireTrigger();f.press('mouse');f.press('mouse');f.release('mouse');assert.equal(f.poll(true),true);assert.equal(f.poll(true),false)});
+test('Keyboard and mouse can be used independently; pause clears input',()=>{const f=new FireTrigger();f.press('keyboard');f.press('mouse');assert.equal(f.poll(true),true);f.release('mouse');assert.equal(f.poll(true),true);f.clear();assert.equal(f.poll(true),false)});
