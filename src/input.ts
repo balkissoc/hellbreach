@@ -1,0 +1,5 @@
+export class Input {
+ keys=new Set<string>();pressed=new Set<string>();fire=false;dx=0;dy=0;
+ constructor(public canvas:HTMLCanvasElement){window.addEventListener('keydown',e=>{if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ControlLeft','ControlRight','Tab'].includes(e.code)&&document.pointerLockElement===canvas)e.preventDefault();if(!e.repeat)this.pressed.add(e.code);this.keys.add(e.code)});window.addEventListener('keyup',e=>this.keys.delete(e.code));window.addEventListener('blur',()=>this.clear());document.addEventListener('mousemove',e=>{if(document.pointerLockElement===canvas){this.dx+=e.movementX;this.dy+=e.movementY}});canvas.addEventListener('mousedown',e=>{if(e.button===0&&document.pointerLockElement===canvas)this.fire=true});window.addEventListener('mouseup',()=>this.fire=false);canvas.addEventListener('contextmenu',e=>e.preventDefault())}
+ down(...keys:string[]){return keys.some(k=>this.keys.has(k))} take(key:string){const v=this.pressed.has(key);this.pressed.delete(key);return v} end(){this.pressed.clear();this.dx=this.dy=0} clear(){this.keys.clear();this.pressed.clear();this.fire=false;this.dx=this.dy=0}
+}
