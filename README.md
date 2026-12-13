@@ -1,4 +1,4 @@
-# HELLBREACH v0.3 — The Outbreak
+# HELLBREACH v0.3.1 — The Outbreak
 
 Original desktop-first, single-player 3D browser FPS using Babylon.js, TypeScript and Vite. Procedurally generated geometry, textures and sound effects; no Doom assets or third-party art.
 
@@ -64,6 +64,10 @@ The dependency lockfile was not generated because the authoring environment had 
 ## v0.3 combat and presentation update
 
 Queued mouse/keyboard trigger preserves quick taps, supports hold-to-fire, and clears on pause or lost focus. Added shot tracers, hit confirmation, recoil, enemy limb animation and improved wall panels. Browser gameplay still requires manual verification.
+
+## v0.3.1 startup reliability
+
+The production HTML embeds the compiled JS and CSS, preventing stale or missing hashed assets from leaving a dead menu. The start button is enabled only after the first rendered frame. If pointer lock is unavailable, right-drag or arrow keys aim; F and left click still fire. CI includes a browser smoke test for startup and firing before publication and against the public site after publication.
 
 ## Scope and validation
 

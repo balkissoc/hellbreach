@@ -24,6 +24,10 @@ jobs:
         run: npm test
       - name: Type check and bundle
         run: npm run build
+      - name: Install browser for smoke test
+        run: npx playwright install --with-deps chromium
+      - name: Browser startup and firing smoke test
+        run: node scripts/smoke.mjs
       - name: Upload website
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
@@ -45,3 +49,16 @@ jobs:
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
+  verify:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Check public game in browser
+        run: node scripts/smoke.mjs "https://balkissoc.github.io/hellbreach/?build=${{ github.sha }}"

@@ -11,16 +11,17 @@ export class Input {
  keys=new Set<string>();pressed=new Set<string>();trigger=new FireTrigger();dx=0;dy=0;
  constructor(canvas:HTMLCanvasElement){
  const locked=()=>document.pointerLockElement===canvas;
- window.addEventListener('keydown',e=>{if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ControlLeft','ControlRight','Tab','KeyF'].includes(e.code)&&locked())e.preventDefault();if(!e.repeat)this.pressed.add(e.code);this.keys.add(e.code);if(e.code==='KeyF'&&locked())this.trigger.press('keyboard')});
+ const focused=()=>locked()||document.activeElement===canvas;
+ window.addEventListener('keydown',e=>{if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ControlLeft','ControlRight','Tab','KeyF'].includes(e.code)&&focused())e.preventDefault();if(!e.repeat)this.pressed.add(e.code);this.keys.add(e.code);if(e.code==='KeyF'&&focused())this.trigger.press('keyboard')});
  window.addEventListener('keyup',e=>{this.keys.delete(e.code);if(e.code==='KeyF')this.trigger.release('keyboard')});
  window.addEventListener('blur',()=>this.clear());
  document.addEventListener('pointerlockchange',()=>this.clear());
  document.addEventListener('visibilitychange',()=>{if(document.hidden)this.clear()});
- document.addEventListener('mousemove',e=>{if(locked()){this.dx+=e.movementX;this.dy+=e.movementY}});
+ document.addEventListener('mousemove',e=>{if(locked()||(focused()&&(e.buttons&2)!==0)){this.dx+=e.movementX;this.dy+=e.movementY}});
  // Capture at window level: pointer lock retargeting and engine handlers must
  // not prevent input from reaching the game. Pointer and mouse events are
  // deduplicated by the shared source name.
- const press=(e:MouseEvent)=>{if(e.button===0&&locked()){this.trigger.press('mouse');e.preventDefault()}};
+ const press=(e:MouseEvent)=>{if(e.button===0&&(locked()||e.target===canvas)){canvas.focus();this.trigger.press('mouse');e.preventDefault()}};
  const release=(e:MouseEvent)=>{if(e.button===0)this.trigger.release('mouse')};
  window.addEventListener('pointerdown',press,true);window.addEventListener('mousedown',press,true);
  window.addEventListener('pointerup',release,true);window.addEventListener('mouseup',release,true);
